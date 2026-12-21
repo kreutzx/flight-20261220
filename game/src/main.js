@@ -27,8 +27,8 @@ function loadSortie(sortieId,seasonIdx){
  const mission=MISSIONS[sortie.mission];
  state.sortie=sortie;state.mission=mission;state.biome=BIOMES[mission.biome];
  state.seasonIdx=seasonIdx??sortie.season;state.season=SEASONS[state.seasonIdx];
- state.front=FRONTS[(mission.id*6+state.seasonIdx)%FRONTS.length];
- state.contract=CONTRACTS[(mission.biome*8+mission.id)%CONTRACTS.length];
+ state.front=FRONTS[(mission.id*SEASONS.length+state.seasonIdx)%FRONTS.length];
+ state.contract=CONTRACTS[(mission.biome*12+mission.id)%CONTRACTS.length];
  state.refit=REFITS[(saved.refit||0)%REFITS.length];
  state.aircraft=AIRCRAFT[(saved.aircraft||5)%AIRCRAFT.length];
  state.course=buildCourse(sortie,mission,state.biome);
@@ -91,30 +91,30 @@ function update(dt,t){
 }
 // ---- deterministic shot staging: autopilot flies to the moment, then freeze
 function stageShot(name){
- if(name==='cover'){loadSortie(6,1);state.screen='flying';
+ if(name==='cover'){loadSortie(9,1);state.drops=2;state.photos=1;state.screen='flying';
   state.plane.dist=state.course.rings[1].z-430;state.plane.x=state.course.rings[1].x*.55;
   state.plane.alt=state.course.rings[1].alt+18;state.plane.speed=112;state.plane.heading=38;
   state.plane.roll=.18;state.plane.throttle=.72;state.ringIndex=1;state.ringsDone=1;
   state.course.rings[0].done=true;state.score=1240;say('Ring 1 threaded +160',10);}
- else if(name==='title'){loadSortie(6,1);state.screen='hangar';
+ else if(name==='title'){loadSortie(9,1);state.screen='hangar';
   state.plane.dist=900;state.plane.alt=380;state.plane.speed=104;state.plane.heading=24;}
- else if(name==='storm'){loadSortie(7*6+4,3); // Storm Highlands mission, winter front
-  state.mission=MISSIONS[7*6+2];state.biome=BIOMES[7];state.season=SEASONS[3];
+ else if(name==='storm'){loadSortie(58*8+3,3);state.drops=1; // Storm Highlands mission, winter front
+  state.mission=MISSIONS[7*8+2];state.biome=BIOMES[7];state.season=SEASONS[3];
   state.front=FRONTS.find(f=>f.name==='Squall Line')||state.front;
   state.course=buildCourse(state.sortie,state.mission,state.biome);
-  state.screen='flying';state.plane.dist=state.course.rings[2].z-460;
+  state.screen='flying';state.plane.dist=state.course.rings[2].z-640;
   state.plane.x=state.course.rings[2].x*.5;state.plane.alt=state.course.rings[2].alt+10;
   state.plane.speed=98;state.plane.heading=112;state.plane.roll=-.24;state.plane.throttle=.8;
   state.ringIndex=2;state.ringsDone=2;state.course.rings[0].done=true;state.course.rings[1].done=true;
   state.score=2380;say('Wind shear — hold the ring line',10);}
- else if(name==='victory'){loadSortie(6,1);state.screen='flying';
+ else if(name==='victory'){loadSortie(9,1);state.drops=3;state.photos=2;state.screen='flying';
   state.course.rings.forEach(r=>r.done=true);state.ringsDone=state.course.rings.length;
   state.ringIndex=state.course.rings.length;state.score=3410;
   state.plane.dist=state.course.runwayZ+180;state.plane.x=3;state.plane.alt=8;
   state.plane.speed=58;state.plane.heading=36;state.plane.flaps=2;state.plane.gear=true;
   state.plane.vspeed=-1.8;state.plane.fuel=31;finishSortie(10);}
 }
-loadSortie(saved.sortie||6,saved.season);
+loadSortie(saved.sortie||9,saved.season);
 if(shot)stageShot(shot);
 let last=performance.now();
 function frame(now){

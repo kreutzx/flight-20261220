@@ -1,4 +1,4 @@
-# RINGWARD ATLAS: thread 288 storm rings, chart 12 biomes, land 36 strips — 432 sorties, 96 contracts, 60 refits, 120 feats
+# RINGWARD ATLAS: thread 512 storm rings, chart 16 biomes, land 64 strips — 1024 sorties, 192 contracts, 96 refits, 180 feats
 
 [![make.fun competition](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/c/best-flight-game-20261220-1200)
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/kreutzx/flight-20261220/rank.svg)](https://make.fun/c/best-flight-game-20261220-1200)
@@ -14,33 +14,44 @@ board says so.
 
 ## What's inside
 
-- **432 sorties**: 72 chart missions (6 per biome) flown across **6 seasons**
+- **1024 sorties**: 128 chart missions (8 per biome) flown across **8 seasons**
   (Spring Thaw, Summer Thermals, Autumn Gales, Winter Whiteout, Monsoon
-  Break, Aurora Dark) — key **T** re-deals the front, seed and contract
-- **288 storm rings**: four charted ring legs per mission, threaded in order
-  against the clock, each one lit, numbered and banked on the atlas map
-- **36 strips**: three named airfields per biome with surfaces (grass,
+  Break, Aurora Dark, Harvest Haze, Solstice Glow) — key **T** re-deals the
+  front, seed and contract
+- **512 storm rings**: four charted ring legs per mission, threaded in order
+  against the clock, each one lit, numbered, distance-labelled (430m,
+  1166m…) and banked on the atlas map, with a named strip beacon ahead
+- **64 strips**: four named airfields per biome with surfaces (grass,
   gravel, tarmac, ice, sand, rooftop), lengths, headings and elevations,
   drawn in the world with threshold lamps, windsock and hangar
-- **96 contracts**: eight jobs posted in every biome (mail, medicine, survey
-  film, seed & tools, lighthouse oil, school books, river charts, festival
-  banners), each paying its bonus into your score on completion
-- **60 refits**: 12 systems × 5 tiers (engine, propeller, wing kit, tanks,
+- **192 contracts**: twelve jobs posted in every biome (mail, medicine,
+  survey film, seed & tools, lighthouse oil, school books, river charts,
+  festival banners, vaccine coldbox, tide gauges, orchard grafts, radio
+  valves), each paying its bonus into your score on completion; the atlas
+  ledger panel tracks contract, refit and next feat in every frame
+- **96 refits**: 16 systems × 6 tiers (engine, propeller, wing kit, tanks,
   flaps, turbocharger, rudder, skis & floats, ring magnet, cargo winch,
-  storm glass, night lamps), cycled with key **B** before takeoff
-- **120 feats**: 24 flying virtues × 5 grades, judged from the sortie's own
+  storm glass, night lamps, de-ice boots, gyro compass, cargo parachute,
+  rain gutters), cycled with key **B** before takeoff
+- **180 feats**: 36 flying virtues × 5 grades, judged from the sortie's own
   numbers at the graded landing debrief (A+ card, sink rate, centreline)
-- **12 biomes**: Emerald Valley, Ember Canyon, Snowpeak Range, Coral
+- **16 biomes**: Emerald Valley, Ember Canyon, Snowpeak Range, Coral
   Islands, Ashfall Volcano, Mistwood Lakes, Neon Night City, Storm
-  Highlands, Golden Steppe, Bamboo Highlands, Crimson Mesa, Aurora Tundra —
-  each with a river, roads, a town of houses/spire/water tower, crop-row
-  fields, cloud shadows, traffic airliners and bird flocks
-- **18 aircraft** with distinct handling, roundels and registrations
-- **8 modes**: ring thread, cargo drop, canyon dash, strip landing, rescue
-  sweep, photo survey, storm slalom, night beacon run
-- **72 weather fronts**: 12 named systems (jet-stream ribbon, squall line,
-  ridge rotor, katabatic drain…) rolling through 6 seasons, setting the
-  wind, gust, rain and fog you actually fly in
+  Highlands, Golden Steppe, Bamboo Highlands, Crimson Mesa, Aurora Tundra,
+  Lavender Coast, Sapphire Fjords, Amber Savannah, Frostpine Taiga — each
+  with a river with sailboats and bridges, roads with cars, a railway with
+  a lit-window train, a dense town of lit-window houses/spire/water tower/
+  street lamps, hedged patchwork fields with hay bales, orchard rows,
+  barns, silos, wind turbines, hot-air balloons, cloud shadows, traffic
+  airliners with contrails and bird flocks
+- **24 aircraft** with distinct handling, roundels and registrations
+- **12 modes**: ring thread, cargo drop, canyon dash, strip landing, rescue
+  sweep, photo survey, storm slalom, night beacon run, balloon escort,
+  lighthouse relay, glacier survey, festival banner run
+- **128 weather fronts**: 16 named systems (jet-stream ribbon, squall line,
+  ridge rotor, katabatic drain, foehn wall…) rolling through 8 seasons,
+  setting the wind, gust, rain and fog you actually fly in; the front panel
+  reads wind, strip distance, surface, heading and elevation live
 - Instruments lit in every frame: compass ribbon, speed/altitude tapes,
   airspeed, artificial horizon, altimeter, VSI, fuel, throttle, gear/flap/
   stall lamps, atlas minimap with course line and ring markers, stall,

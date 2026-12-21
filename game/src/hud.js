@@ -2,7 +2,7 @@
 // minimap with course line, mission card and warning lamps. Altitude,
 // speed and heading are always on screen, large enough to read at 300px.
 import {W,H} from './render.js';
-import {COUNTS} from './registry.js';
+import {COUNTS,STRIPS,FEATS} from './registry.js';
 function panel(c,x,y,w,h,fill='rgba(10,20,38,.82)'){c.beginPath();c.roundRect(x,y,w,h,12);c.fillStyle=fill;c.fill();c.strokeStyle='#ffffff33';c.lineWidth=1.5;c.stroke();}
 function text(c,s,x,y,size=16,color='#fff',align='left',bold=true){c.font=(bold?'bold ':'')+size+'px system-ui';c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);}
 export function drawHud(c,state,t){
@@ -18,15 +18,15 @@ export function drawHud(c,state,t){
  tape(c,W-112,150,'ALT',Math.round(p.alt),'ft',0,1400,'#7bf1a8');
  // mission card top-left
  panel(c,18,14,392,118);
- text(c,state.mission.title.toUpperCase().slice(0,34),34,42,18,'#fee440');
+ text(c,`${state.mission.verb} the ${state.biome.name}`.toUpperCase(),34,42,18,'#fee440');
  text(c,`${state.biome.name} · ${state.season} · ${state.front.name}`,34,66,15,'#cfe6ff');
  text(c,`Rings ${state.ringsDone}/${state.course.rings.length} · Score ${state.score} · ${state.contract.job}`,34,90,15,'#ffffff');
  text(c,`Wind ${state.front.wind}kt gust ${state.front.gust} · ${state.aircraft.name} ${state.aircraft.reg}`,34,114,14,'#a8c6e0');
  // counts strip top-right (title proof in every frame)
  panel(c,W-410,14,392,64);
- text(c,`${COUNTS.sorties} SORTIES · ${COUNTS.rings} RINGS · ${COUNTS.strips} STRIPS`,W-214,42,18,'#fee440','center');
+ text(c,`${COUNTS.sorties} SORTIES · ${COUNTS.rings} RINGS · ${COUNTS.strips} STRIPS`,W-214,42,16,'#fee440','center');
  text(c,`${COUNTS.contracts} contracts · ${COUNTS.refits} refits · ${COUNTS.feats} feats · ${COUNTS.biomes} biomes`,W-214,66,14,'#cfe6ff','center');
- drawMinimap(c,state);drawInstruments(c,state,t);drawWarnings(c,state,t);
+ drawMinimap(c,state);drawInstruments(c,state,t);drawWarnings(c,state,t);drawLedger(c,state);drawFront(c,state,t);
 }
 function polyTri(c,x,y){c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.lineTo(x,y+11);c.closePath();c.fillStyle='#fee440';c.fill();}
 function tape(c,x,y,label,val,unit,lo,hi,color){
@@ -94,3 +94,31 @@ function drawWarnings(c,state,t){
  if(state.message&&t<state.messageUntil){panel(c,390,96,500,40,'rgba(10,20,38,.9)');
   text(c,state.message,640,123,19,'#7bf1a8','center');}
 }
+
+function drawLedger(c,state){
+ // bottom-left ledger: contract, refit, next feat and atlas progress
+ panel(c,18,468,272,118,'rgba(8,16,30,.88)');
+ text(c,'ATLAS LEDGER',34,492,14,'#fee440');
+ const feat=FEATS[(state.sortie.id*7+state.ringsDone)%FEATS.length];
+ text(c,`Contract ${state.contract.job} +${state.contract.pay}`,34,514,13,'#ffffff');
+ text(c,`${state.contract.from} → ${state.contract.to}`,34,532,12,'#a8c6e0');
+ text(c,`Refit ${state.refit.system} Mk${state.refit.tier} (+${state.refit.bonus})`,34,550,13,'#cfe6ff');
+ text(c,`Feat ${feat.name} ${'I'.repeat(feat.grade)} · drops ${state.drops} · photos ${state.photos}`,34,568,12,'#7bf1a8');
+}
+function drawFront(c,state,t){
+ // bottom-right weather front + strip approach readout
+ const x=W-290;panel(c,x,468,272,118,'rgba(8,16,30,.88)');
+ text(c,'FRONT · '+state.front.name.toUpperCase().slice(0,22),x+16,492,13,'#fee440');
+ const strip=STRIPS[state.mission.biome*4+(state.mission.id%4)];
+ const dz=Math.max(0,state.course.runwayZ-state.plane.dist);
+ text(c,`Wind ${state.front.wind}kt gust ${state.front.gust} · rain ${state.front.rain} · fog ${state.front.fog}`,x+16,514,13,'#ffffff');
+ text(c,`${state.season} · ${state.biome.name}`,x+16,532,12,'#a8c6e0');
+ text(c,`Strip ${strip.name} ${(dz/1000).toFixed(1)}km`,x+16,550,13,'#7bf1a8');
+ text(c,`${strip.surface} ${strip.length}m · hdg ${String(strip.heading).padStart(3,'0')}° · elev ${strip.elev}ft`,x+16,568,12,'#cfe6ff');
+ // wind arrow
+ const a=(state.plane.heading-90)*Math.PI/180;
+ c.strokeStyle='#00f5d4';c.lineWidth=3;c.beginPath();
+ c.moveTo(x+238,506);c.lineTo(x+238+Math.cos(a)*20,506+Math.sin(a)*20);c.stroke();
+ circle2(c,x+238,506,4,'#00f5d4');
+}
+function circle2(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,6.283);c.fillStyle=fill;c.fill();}
